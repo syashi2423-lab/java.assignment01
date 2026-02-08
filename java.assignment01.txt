@@ -1,0 +1,65 @@
+import java.util.Scanner;
+
+public class InsurancePremiumCalculator {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Input
+        String buildingType = sc.nextLine().trim();
+        double amountInsured = sc.nextDouble();
+        int claims = sc.nextInt();
+
+        double premiumRate = 0;
+        double processingCharge = 0;
+        double discountRate = 0;
+
+        // Domestic / Private House
+        if (buildingType.equalsIgnoreCase("Domestic")) {
+
+            if (amountInsured < 100000) {
+                premiumRate = 0.003;   // 0.3%
+            } else {
+                premiumRate = 0.0025;  // 0.25%
+            }
+
+            processingCharge = 50;
+
+            if (claims == 0) {
+                discountRate = 0.10; // 10%
+            }
+        }
+
+        // Commercial Premise
+        else if (buildingType.equalsIgnoreCase("Commercial")) {
+
+            if (amountInsured < 250000) {
+                premiumRate = 0.005;   // 0.5%
+            } else {
+                premiumRate = 0.0075;  // 0.75%
+            }
+
+            processingCharge = 80;
+
+            if (claims == 0) {
+                discountRate = 0.15; // 15%
+            }
+        }
+
+        // Premium calculation
+        double premium = amountInsured * premiumRate;
+        double total = premium + processingCharge;
+
+        // Apply discount if any
+        if (discountRate > 0) {
+            double discount = total * discountRate;
+            total = total - discount;
+        }
+
+        // Output (rounded to 2 decimal places)
+        System.out.printf("%.2f", total);
+
+        sc.close();
+    }
+}
